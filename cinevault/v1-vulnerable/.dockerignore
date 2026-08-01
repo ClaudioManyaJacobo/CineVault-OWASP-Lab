@@ -1,0 +1,9 @@
+node_modules/
+public/
+logs/
+tests/
+*.log
+.env
+README.md
+CHANGES.md
+Dockerfile

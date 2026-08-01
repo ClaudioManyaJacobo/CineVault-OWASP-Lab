@@ -1,0 +1,105 @@
+<div class="admin-panel">
+    <div class="admin-sidebar">
+        <h3>Panel de Administración</h3>
+        <div class="admin-menu">
+            <a href="/admin/users" class="active">Usuarios</a>
+            <a href="/admin/comments">Comentarios</a>
+            <a href="/admin/reports">Reportes</a>
+        </div>
+    </div>
+
+    <div class="admin-content">
+        <h3>Gestión de Usuarios</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Email</th>
+                    <th>Nombre</th>
+                    <th>Rol</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% users.forEach(user => { %>
+                    <tr>
+                        <td><%= user.id %></td>
+                        <td><%= user.email %></td>
+                        <td><%= user.nombre %></td>
+                        <td><%= user.rol %></td>
+                        <td>
+                            <button class="btn-small">Editar</button>
+                            <button class="btn-small" style="background: #d00;">Eliminar</button>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="admin-content">
+    <h3>Gestión de Comentarios</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Película</th>
+                <th>Comentario</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% comments.forEach(comment => { %>
+                <tr>
+                    <td><%= comment.id %></td>
+                    <td><%= comment.usuario_nombre %></td>
+                    <td><%= comment.pelicula_titulo %></td>
+                    <td><%= comment.texto %></td>
+                    <td><%= new Date(comment.fecha).toLocaleString() %></td>
+                    <td><span class="status-pending">Pendiente</span></td>
+                    <td>
+                        <button class="btn-small" style="background: #090;">Aprobar</button>
+                        <button class="btn-small" style="background: #d00;">Eliminar</button>
+                    </td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</div>
+
+<div class="admin-content">
+    <h3>Gestión de Reportes</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Comentario</th>
+                <th>Usuario</th>
+                <th>Motivo</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% reports.forEach(report => { %>
+                <tr>
+                    <td><%= report.id %></td>
+                    <td><%= report.comentario_id %></td>
+                    <td><%= report.usuario_id %></td>
+                    <td><%= report.motivo %></td>
+                    <td><%= new Date(report.fecha).toLocaleString() %></td>
+                    <td><span class="status-pending">Pendiente</span></td>
+                    <td>
+                        <button class="btn-small" style="background: #090;">Resolver</button>
+                        <button class="btn-small" style="background: #d00;">Rechazar</button>
+                    </td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</div>

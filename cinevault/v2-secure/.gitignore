@@ -1,0 +1,9 @@
+node_modules
+.env
+.vscode/
+logs/
+*.log
+.DS_Store
+*.tmp
+history.txt
+public/uploads

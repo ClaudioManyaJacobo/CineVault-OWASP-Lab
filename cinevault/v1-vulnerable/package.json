@@ -1,0 +1,21 @@
+{
+  "name": "cinevault-v1-vulnerable",
+  "version": "1.0.0",
+  "description": "CineVault v1 - Versión vulnerable con OWASP Top 10 (SOLO LABORATORIO)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.js\""
+  },
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.4.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.1.4",
+    "ejs": "^3.1.8",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "jsonwebtoken": "^9.0.1",
+    "mysql2": "^3.2.0"
+  }
+}

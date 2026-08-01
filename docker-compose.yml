@@ -1,0 +1,50 @@
+name: cinevault-lab
+
+# Laboratorio CineVault v1 (vulnerable) - OWASP Top 10
+# Escenario realista con Docker Compose: BD MySQL 8 + App Node.js/Express
+# Solo para uso educativo en entorno aislado.
+
+services:
+  db:
+    image: mysql:8
+    container_name: cinevault-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/cinevault_v1.sql:/docker-entrypoint-initdb.d/01-cinevault_v1.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -proot --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+
+  app-v1:
+    build:
+      context: ./cinevault/v1-vulnerable
+    container_name: cinevault-v1
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: cinevault
+      TMDB_API_KEY: e5d86b492f30d1b695069fefdfe9abd0
+      SESSION_SECRET: cinevault-secret-key
+      JWT_SECRET: cinevault-jwt-secret-key
+    ports:
+      - "3000:3000"
+    volumes:
+      - uploads:/app/public/uploads
+
+volumes:
+  db_data:
+  uploads:
